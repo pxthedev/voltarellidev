@@ -10,7 +10,7 @@ const socials = [
   {
     name: 'Instagram',
     handle: '@pevoltarelli',
-    href: 'https://www.instagram.com/voltarellidev',
+    href: 'https://www.instagram.com/pevoltarelli',
     icon: 'instagram' as const,
   },
   {
@@ -69,7 +69,7 @@ const socialLinks = [
   { name: 'GitHub', href: 'https://github.com/pxthedev', icon: 'github' as const },
   {
     name: 'Instagram',
-    href: 'https://www.instagram.com/pedrooo.dev',
+    href: 'https://www.instagram.com/pevoltarelli',
     icon: 'instagram' as const,
   },
   {

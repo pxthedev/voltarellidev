@@ -1,6 +1,6 @@
 import { Icon, Reveal } from './ui'
 
-const chips = ['Java', 'Spring Boot', 'Security', 'APIs', 'SQL']
+const chips = ['Java', 'Spring Boot', 'IA', 'APIs', 'Security', 'SQL']
 
 export function Hero() {
   return (
@@ -29,8 +29,8 @@ export function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Desenvolvedor Backend focado em Java, Spring Boot, APIs, segurança e
-              arquitetura de software moderna.
+              Desenvolvedor Backend e AI Engineer. Crio APIs em Java e Spring Boot
+              e integro modelos de IA a produtos reais.
             </p>
           </Reveal>
 

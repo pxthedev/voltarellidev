@@ -99,7 +99,7 @@ export function GitHubSection() {
                 <div>
                   <p className="font-mono text-sm text-accent-soft">@pxthedev</p>
                   <p className="mt-1 text-base font-semibold tracking-tight text-fg sm:text-lg">
-                    Desenvolvedor Backend
+                    Backend & AI Engineer
                   </p>
                   {state.user ? (
                     <p className="mt-1 font-mono text-xs text-dim">
@@ -175,6 +175,7 @@ type BuildingItem = {
 const building: BuildingItem[] = [
   { label: 'Java Backend', status: 'ONLINE', tone: 'online' },
   { label: 'Spring Boot', status: 'ONLINE', tone: 'online' },
+  { label: 'AI Engineering', status: 'ATIVO', tone: 'online' },
   { label: 'Segurança', status: 'APRENDENDO', tone: 'learning' },
   { label: 'Full Stack', status: 'CONSTRUINDO', tone: 'building' },
   { label: 'Automação', status: 'ATIVO', tone: 'online' },

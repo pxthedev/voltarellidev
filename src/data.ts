@@ -11,9 +11,14 @@ export const techCategories: TechCategory[] = [
     items: ['Java', 'Spring Boot', 'Spring Security', 'Hibernate', 'JPA'],
   },
   {
+    id: 'ai',
+    title: 'IA',
+    items: ['Gemini', 'OpenAI', 'Spring AI', 'GroqCloud'],
+  },
+  {
     id: 'database',
     title: 'Banco de dados',
-    items: ['MySQL', 'SQLite', 'Supabase'],
+    items: ['PostgreSQL', 'MySQL', 'SQLite', 'Supabase', 'Firestore'],
   },
   {
     id: 'tools',
@@ -22,16 +27,43 @@ export const techCategories: TechCategory[] = [
   },
 ]
 
-export type ProjectArt =
-  | 'payments'
-  | 'discord'
-  | 'ranking'
-  | 'api'
-  | 'security'
-  | 'utility'
-  | 'game'
+export type TrajectoryStep = {
+  id: string
+  period: string
+  title: string
+  description: string
+}
 
-export type ProjectSize = 'featured' | 'medium' | 'small'
+export const trajectory: TrajectoryStep[] = [
+  {
+    id: 'start',
+    period: '2024',
+    title: 'Primeiros passos',
+    description: 'Comecei a estudar programação.',
+  },
+  {
+    id: 'oriondev',
+    period: '2025',
+    title: 'OrionDev',
+    description: 'Criei uma microempresa de serviços de software.',
+  },
+  {
+    id: 'newshertz',
+    period: '2026',
+    title: 'NewsHertz',
+    description: 'Fundei o app de notícias de tecnologia com IA.',
+  },
+  {
+    id: 'unifae',
+    period: '2027',
+    title: 'Engenharia de Software',
+    description: 'Início da faculdade na UNIFAE.',
+  },
+]
+
+export type ProjectArt = 'news' | 'finance' | 'voice' | 'security' | 'payments'
+
+export type ProjectSize = 'featured' | 'medium'
 
 export type Project = {
   id: string
@@ -41,85 +73,68 @@ export type Project = {
   tech: string[]
   art: ProjectArt
   size: ProjectSize
+  github: string
   url?: string
-  github?: string
-  privateNote?: string
+  /** Usuário do Instagram, sem o @. */
+  instagram?: string
 }
 
 export const projects: Project[] = [
   {
-    id: 'creator-payments',
-    name: 'Creator Payments',
-    category: 'Pagamentos · Automação',
+    id: 'newshertz',
+    name: 'NewsHertz',
+    category: 'AI Engineering · Backend',
     description:
-      'Plataforma de automação de pagamentos construída em torno do PIX — APIs, integrações e fluxos de backend para automatizar o acompanhamento de pagamentos de criadores.',
-    tech: ['PIX', 'APIs', 'Automação', 'Backend', 'Integrações'],
-    art: 'payments',
+      'App de notícias de tecnologia com IA. O backend em Java coleta matérias de várias fontes e usa o Gemini para escrever sinopses, traduzir, narrar em áudio e responder no chat com base nas notícias do feed. Tem saída em JSON estruturado, modelo reserva para quando o principal falha e fila de notificações.',
+    tech: ['Java 21', 'Spring Boot', 'Gemini', 'PostgreSQL', 'Spring Security', 'Flyway', 'Docker', 'Flutter'],
+    art: 'news',
     size: 'featured',
-    github: 'https://github.com/pxthedev/CreatorDev-Bot',
+    url: 'https://newshertz.app',
+    github: 'https://github.com/pxthedev/NewsHertz.app',
+    instagram: 'newshertz.app',
   },
   {
-    id: 'discord-bots',
-    name: 'Discord Bots',
-    category: 'Automação · Comunidades',
+    id: 'finor',
+    name: 'Finor',
+    category: 'AI Engineering · Finanças',
     description:
-      'Bots para Discord com automação, sistemas de moderação e integrações para comunidades e servidores de Minecraft.',
-    tech: ['Discord API', 'JavaScript', 'Node.js', 'APIs', 'Bancos de dados'],
-    art: 'discord',
+      'App de finanças pessoais com assistente de IA. O modelo só interpreta a intenção da mensagem; consultas e lançamentos ficam na API em Java, que cuida de contas, orçamentos, metas e login por JWT.',
+    tech: ['Java 21', 'Spring Boot', 'GroqCloud', 'Firestore', 'JWT', 'React Native'],
+    art: 'finance',
     size: 'medium',
-    github: 'https://github.com/pxthedev/Bot-da-Creator-Dev',
+    github: 'https://github.com/pxthedev/Finor',
   },
   {
-    id: 'ranked-bedwars',
-    name: 'Ranked BedWars',
-    category: 'Jogos · Dados',
+    id: 'talk-tracker',
+    name: 'Talk Tracker',
+    category: 'AI Engineering · Voz',
     description:
-      'Sistema de ranking, estatísticas e matchmaking para BedWars — lógica de backend e gerenciamento de dados por trás de filas competitivas.',
-    tech: ['Ranking', 'Estatísticas', 'Matchmaking', 'Lógica de backend', 'Gestão de dados'],
-    art: 'ranking',
+      'API que registra receitas e despesas por comando de voz. Transcreve o áudio, extrai a intenção em dados estruturados e, se a IA estiver fora do ar, interpreta o texto por regras.',
+    tech: ['Java', 'Spring Boot', 'Spring AI', 'OpenAI', 'JPA', 'H2'],
+    art: 'voice',
     size: 'medium',
-    privateNote: 'Projeto privado — sem repositório público',
+    github: 'https://github.com/pxthedev/Talk-Tracker',
   },
   {
-    id: 'spring-boot-apis',
-    name: 'Spring Boot APIs',
-    category: 'Backend · REST',
+    id: 'securescan',
+    name: 'SecureScan',
+    category: 'Backend · Segurança',
     description:
-      'APIs REST construídas com Spring Boot — autenticação, persistência e arquitetura em camadas e de fácil manutenção.',
-    tech: ['REST API', 'Autenticação', 'Spring Security', 'JPA', 'MySQL'],
-    art: 'api',
-    size: 'small',
-    github: 'https://github.com/pxthedev/CRUD-Users',
-  },
-  {
-    id: 'security',
-    name: 'Security / Cyber Security',
-    category: 'Segurança · Pesquisa',
-    description:
-      'Projetos e estudos sobre segurança de aplicações — auth, autorização, desenvolvimento seguro e ferramentas de segurança.',
-    tech: ['Web Security', 'Autenticação', 'Autorização', 'Testes de segurança', 'Desenvolvimento seguro'],
+      'Analisa a segurança de um site a partir da URL: headers, HTTPS, tecnologias, dados expostos e formulários. Gera um score de 0 a 100 e guarda o histórico de cada usuário.',
+    tech: ['Java 21', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL', 'Swagger'],
     art: 'security',
-    size: 'small',
+    size: 'medium',
     github: 'https://github.com/pxthedev/Security-Scan',
   },
   {
-    id: 'password-generator',
-    name: 'Password Generator',
-    category: 'Utilitário · Java',
-    description: 'Um gerador de senhas básico feito em Java com StringBuilder.',
-    tech: ['Java', 'StringBuilder'],
-    art: 'utility',
-    size: 'small',
-    github: 'https://github.com/pxthedev/Password-Generator',
-  },
-  {
-    id: 'sudoku',
-    name: 'Sudoku',
-    category: 'Jogo · Java',
-    description: 'Jogo de Sudoku com interface gráfica feito em Java Swing.',
-    tech: ['Java', 'Swing', 'GUI'],
-    art: 'game',
-    size: 'small',
-    github: 'https://github.com/pxthedev/Sudoku',
+    id: 'telegram-store',
+    name: 'Loja no Telegram',
+    category: 'Backend · Pagamentos',
+    description:
+      'Bot de venda de produtos digitais com saldo interno e recarga por PIX. Confirma pagamentos por webhook sem creditar duas vezes e inclui afiliados e painel administrativo.',
+    tech: ['Python', 'aiogram', 'PostgreSQL', 'SQLAlchemy', 'PIX', 'Docker'],
+    art: 'payments',
+    size: 'medium',
+    github: 'https://github.com/pxthedev/telegram7',
   },
 ]
